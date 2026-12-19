@@ -767,6 +767,6 @@ fetch('books.json').then(r=>r.json()).then(d=>{B=d;applyU();stats();draw();rende
 let rT,lastW=innerWidth;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(innerWidth!==lastW){lastW=innerWidth;if(state.s==='k'&&state.v!=='cv')draw()}},200)});
 }
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker"in navigator&&location.protocol==="https:"){let had=!!navigator.serviceWorker.controller,rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=1;location.reload()}});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{}))}</script>
 </body>
 </html>
